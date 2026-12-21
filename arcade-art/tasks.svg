@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360"><defs>
+<radialGradient id="glow"><stop stop-color="#5eead4" stop-opacity=".36"/><stop offset="1" stop-color="#5eead4" stop-opacity="0"/></radialGradient>
+<linearGradient id="card" x2="0" y2="1"><stop stop-color="#1d5670"/><stop offset="1" stop-color="#142644"/></linearGradient>
+<linearGradient id="coin" x2="1" y2="1"><stop stop-color="#fef3c7"/><stop offset=".56" stop-color="#fbbf24"/><stop offset="1" stop-color="#9a4c13"/></linearGradient>
+</defs><ellipse cx="318" cy="180" rx="245" ry="165" fill="url(#glow)"/>
+<g fill="none" stroke="#5eead4" stroke-opacity=".24"><ellipse cx="316" cy="273" rx="224" ry="45"/><ellipse cx="316" cy="273" rx="173" ry="34"/><ellipse cx="316" cy="273" rx="120" ry="24"/><path d="M93 273h447M159 250h326M141 291h351M273 231l-38 84m98-84 23 81"/></g>
+<g transform="rotate(-12 300 178)">
+<rect x="206" y="87" width="176" height="192" rx="18" fill="#091b31" stroke="#38bdf8" stroke-width="3"/>
+<rect x="188" y="73" width="176" height="192" rx="18" fill="url(#card)" stroke="#b1fff4" stroke-width="3"/>
+<rect x="231" y="60" width="90" height="28" rx="9" fill="#2dd4bf" stroke="#cafff1"/>
+<g fill="none" stroke="#99f6e4" stroke-linecap="round" stroke-width="5"><path d="m211 119 7 7 13-16m-20 47 7 7 13-16m-20 47 7 7 13-16"/><path d="M245 118h89m-89 38h68m-68 38h82" opacity=".65"/></g>
+</g><g transform="rotate(16 430 217)">
+<ellipse cx="431" cy="223" rx="62" ry="54" fill="#754016" stroke="#fdba74" stroke-width="2"/>
+<ellipse cx="421" cy="214" rx="62" ry="54" fill="url(#coin)" stroke="#fff4b6" stroke-width="3"/>
+<path d="m421 181 8 22 24 2-18 15 6 22-20-12-21 12 6-22-18-15 24-2Z" fill="#fff5c2" stroke="#dc8d14"/>
+</g><g fill="#c7fff5"><path d="M120 112l4 7 7 4-7 4-4 7-4-7-7-4 7-4Z"/><path d="m489 92 4 7 7 4-7 4-4 7-4-7-7-4 7-4Z"/><circle cx="149" cy="190" r="3"/><circle cx="511" cy="159" r="3"/></g></svg>

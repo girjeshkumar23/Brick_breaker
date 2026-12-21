@@ -1,0 +1,4 @@
+Thunder Claps - Jonathan Hunt (Interactii), Wikimedia Commons.
+Original: https://commons.wikimedia.org/wiki/File:Thunder_Claps.ogg
+License: Creative Commons Attribution-ShareAlike 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+Changes: excerpt trimmed from 3.43s, mono downmix, high-pass, fades, limiter and MP3 encoding. The adapted audio file is distributed under CC BY-SA 4.0.
