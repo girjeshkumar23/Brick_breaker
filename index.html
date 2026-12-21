@@ -16,6 +16,9 @@
         <h1>Brick Breaker</h1>
       </div>
       <div class="actions">
+        <button id="leaderboardBtn" class="icon-btn" type="button" aria-label="View leaderboard" title="Leaderboard">
+          🏆
+        </button>
         <button id="soundBtn" class="icon-btn" type="button" aria-label="Toggle sound" title="Mute / Unmute (M)">
           🔊
         </button>
@@ -31,6 +34,10 @@
 
     <section class="hud" aria-label="Game stats">
       <div class="stat">
+        <span class="stat-label">Player</span>
+        <span id="playerNameDisplay" class="stat-value player-name">Player</span>
+      </div>
+      <div class="stat">
         <span class="stat-label">Score</span>
         <span id="score" class="stat-value">0</span>
       </div>
@@ -40,7 +47,7 @@
       </div>
       <div class="stat">
         <span class="stat-label">Level</span>
-        <span id="level" class="stat-value">1 / 3</span>
+        <span id="level" class="stat-value">1 / 10</span>
       </div>
       <div class="stat">
         <span class="stat-label">Lives</span>
@@ -59,6 +66,16 @@
             Paddle se ball bounce karke saari bricks todo!<br />
             Controls: <strong>← →</strong> / <strong>A D</strong> / <strong>Mouse</strong> / <strong>Touch</strong>
           </p>
+          <div id="nameGroup" class="name-group">
+            <label for="playerNameInput">Player Name</label>
+            <input
+              id="playerNameInput"
+              type="text"
+              maxlength="18"
+              placeholder="Apna naam likho..."
+              autocomplete="nickname"
+            />
+          </div>
           <button id="overlayBtn" class="primary-btn" type="button">Play Game</button>
         </div>
       </div>
@@ -70,6 +87,33 @@
       <span><kbd>P</kbd> Pause</span>
       <span><kbd>R</kbd> Restart</span>
     </footer>
+
+    <section id="leaderboardSection" class="leaderboard-card" aria-label="Leaderboard">
+      <div class="leaderboard-header">
+        <div>
+          <h3>🏆 Top Leaderboard</h3>
+          <p class="leaderboard-sub">Is device ke highest scores (Top 10)</p>
+        </div>
+        <button id="clearBoardBtn" class="ghost-btn" type="button">Clear</button>
+      </div>
+      <div class="table-wrap">
+        <table class="leaderboard-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Player</th>
+              <th>Level</th>
+              <th>Score</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboardBody">
+            <tr>
+              <td colspan="4" class="empty-row">Abhi koi score nahi hai — pehla game khelo!</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
   </main>
 
   <script src="script.js"></script>
