@@ -5,22 +5,242 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Brick Breaker</title>
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=31" />
 </head>
 
-<body>
-  <main class="app">
+<body class="launch-active">
+  <section id="launchScreen" class="launch-screen" aria-labelledby="launchTitle">
+    <h1 id="launchTitle" class="launch-sr">Brick Breaker launch</h1>
+    <div class="launch-player">
+      <video id="launchVideo" width="960" height="540" preload="auto" muted playsinline disablepictureinpicture
+        poster="arcade-art/launch-poster.webp" aria-hidden="true" tabindex="-1">
+        <source src="arcade-art/launch-intro.webm" type="video/webm">
+      </video>
+      <div class="launch-loading">
+        <div class="launch-loading-label"><span>NEON ARCADE</span><span role="status" id="launchStatus">Loading game</span></div>
+        <progress id="launchProgress" max="1" value="0" aria-label="Game loading"></progress>
+      </div>
+    </div>
+  </section>
+  <button id="openSettings" type="button" class="arcade-audio-toggle" aria-haspopup="dialog">Settings</button>
+  <main id="loginScreen" class="login-screen" aria-labelledby="loginTitle" hidden>
+    <section class="login-art">
+      <div class="login-art-copy">
+        <span class="login-stamp"><span aria-hidden="true"></span> NEON ARCADE</span>
+        <h1 id="loginTitle">PLAYER<br>GATE<span>.</span></h1>
+        <p>Brick Breaker</p>
+      </div>
+      <svg class="login-machinery" viewBox="0 0 580 460" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="gate-tile" x1="150" y1="40" x2="430" y2="430" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#ffd982"/><stop offset="1" stop-color="#e57657"/>
+          </linearGradient>
+          <radialGradient id="gate-orb" cx=".28" cy=".25" r=".75">
+            <stop stop-color="#fff9de"/><stop offset=".36" stop-color="#ffe1a0"/><stop offset="1" stop-color="#ea8b61"/>
+          </radialGradient>
+        </defs>
+        <g stroke="#8b7593" opacity=".55">
+          <circle cx="293" cy="246" r="150" stroke-dasharray="3 7"/><circle cx="293" cy="246" r="183"/>
+          <path d="M30 246H550M293 35V430M92 112l390 268M102 380L492 112" opacity=".46"/>
+          <path d="M60 60h25M60 60v25m460-25h-25m25 0v25M60 402h25m-25 0v-25m460 25h-25m25 0v-25" stroke="#ffd38b"/>
+        </g>
+        <g transform="translate(190 124) rotate(-24 67 40)">
+          <rect x="8" y="13" width="134" height="76" rx="14" fill="#5f3650"/>
+          <rect width="134" height="76" rx="14" fill="#e48d76" stroke="#ffd1a4" stroke-width="2"/>
+          <path d="M18 22h95M18 53h68" stroke="#fff1d3" opacity=".65"/>
+        </g>
+        <g transform="translate(284 205) rotate(-24 67 40)">
+          <rect x="8" y="13" width="134" height="76" rx="14" fill="#664c3c"/>
+          <rect width="134" height="76" rx="14" fill="url(#gate-tile)" stroke="#ffebad" stroke-width="2"/>
+          <path d="M18 22h95M18 53h68" stroke="#fff1d3" opacity=".65"/>
+        </g>
+        <g transform="translate(146 280) rotate(-24 67 40)">
+          <rect x="8" y="13" width="134" height="76" rx="14" fill="#26304c"/>
+          <rect width="134" height="76" rx="14" fill="#6e718f" stroke="#c8b9d8" stroke-width="2"/>
+          <path d="M18 22h95M18 53h68" stroke="#e9dafa" opacity=".64"/>
+        </g>
+        <path d="M316 375l105-82M345 369l95-76M363 370l68-56" stroke="#f3c485" stroke-linecap="round" opacity=".5" stroke-width="2"/>
+        <circle cx="440" cy="281" r="22" fill="#ffba7c" opacity=".15"/>
+        <circle cx="440" cy="281" r="13" fill="url(#gate-orb)" stroke="#fff0c4" stroke-width="1.5"/>
+      </svg>
+      <div class="login-art-footer" aria-hidden="true"><span>BG.01</span><span>ARCADE TERMINAL</span></div>
+    </section>
+    <section class="login-portal" id="loginPanel" aria-label="Sign-in options"></section>
+  </main>
+
+  <main id="homeScreen" class="home-screen" aria-labelledby="homeTitle">
+    <section class="home-brand">
+      <button id="homeBack" data-arcade-back class="arcade-back" type="button" hidden>Back</button>
+      <p class="home-eyebrow"><span class="live-led" aria-hidden="true"></span> NEON ARCADE</p>
+      <h1 id="homeTitle" tabindex="-1"><span>BRICK</span><span>BREAKER</span></h1>
+      <div class="event-badge home-event"><span aria-hidden="true" id="homeEventMark"></span><span id="homeEvent">Season theme</span></div>
+    </section>
+    <figure class="neon-cabinet" aria-hidden="true">
+      <div id="homeEventDecor" class="home-event-decor"></div>
+      <img src="arcade-art/cabinet.svg" alt="" draggable="false">
+    </figure>
+    <section id="homePanel" class="home-panel" aria-label="Player and game menu">
+      <div id="overlay" class="overlay visible" role="region" aria-labelledby="overlayTitle">
+        <div class="overlay-card">
+          <p id="overlayBadge" class="badge">ARCADE CLASSIC</p>
+          <h2 id="overlayTitle">Brick Breaker</h2>
+          <p id="homePlayerUid" class="player-uid" hidden></p>
+          <p id="overlayText" class="overlay-text"></p>
+          <div id="nameGroup" class="name-group">
+            <label for="playerNameInput">Player name</label>
+            <input
+              id="playerNameInput"
+              type="text"
+              maxlength="18"
+              placeholder="Enter a name"
+              autocomplete="off"
+            />
+            <p id="nameError" class="name-error" role="alert"></p>
+          </div>
+          <div id="existingPlayersWrap" class="existing-players hidden">
+            <div id="existingPlayersList" class="existing-list"></div>
+          </div>
+          <div class="overlay-actions">
+            <button id="overlayBtn" class="primary-btn" type="button">Play Game</button>
+            <button id="profilePickerModeBtn" class="text-btn" type="button" hidden>Create new player</button>
+            <button id="openCloud" class="ghost-btn" type="button" aria-haspopup="dialog" hidden>Sign in with Gmail</button>
+            <button id="openGuest" class="ghost-btn" type="button" hidden>Play as Guest</button>
+            <button id="guestBack" class="text-btn" type="button" hidden>Back to sign-in options</button>
+          </div>
+        </div>
+      </div>
+      <div id="homeEconomy" class="home-economy" hidden>
+        <span id="homeAvatar" class="player-avatar" aria-label="Player avatar"></span>
+        <span class="coin-pill">Coins <strong id="homeCoins">0</strong></span>
+        <button id="shopBtn" class="ghost-btn shop-btn" type="button" aria-controls="shopPanel" aria-expanded="false">Shop</button>
+        <button id="collectionBtn" class="ghost-btn shop-btn" type="button" aria-controls="collectionPanel" aria-expanded="false">Collection</button>
+        <button id="passBtn" class="ghost-btn shop-btn pass-btn" type="button" aria-controls="passPanel" aria-expanded="false">Game Pass</button>
+        <button id="homeTasks" class="ghost-btn shop-btn" type="button" aria-controls="tasksScreen">Tasks</button>
+      </div>
+    </section>
+    <section class="home-leaderboard" aria-labelledby="homeScoresTitle">
+      <div class="home-leader-head">
+        <h2 id="homeScoresTitle">Global Leaderboard</h2>
+        <span class="home-leader-tag" id="homeBoardSource">GMAIL REQUIRED</span>
+      </div>
+      <ol id="homeScoreChart" class="home-score-chart" aria-label="Top five scores"></ol>
+      <p id="homeScoreEmpty" class="home-score-empty">Sign in with Gmail to see rankings or submit a score.</p>
+    </section>
+  </main>
+
+  <main id="shopScreen" class="arcade-page arcade-shop" aria-labelledby="shopPageTitle" hidden>
+    <header class="arcade-hero">
+      <div class="hero-copy">
+        <button data-arcade-back class="arcade-back" type="button">Back</button>
+        <p class="arcade-kicker">01 | SPEND EARNED COINS</p>
+        <h1 id="shopPageTitle" tabindex="-1">The Neon Market</h1>
+        <p>Outfit your next run with skins, special effects and avatars.</p>
+      </div>
+      <div class="arcade-scene " aria-hidden="true"><img src="arcade-art/shop.svg" alt="" draggable="false"><div class="prism-space"><div class="prism"><i class="prism-front"></i><i class="prism-right"></i><i class="prism-top"></i><i class="prism-left"></i><i class="prism-bottom"></i><i class="prism-back"></i></div></div></div>
+    </header>
+    <section id="shopPanel" class="shop-panel" aria-labelledby="shopTitle" hidden>
+      <div class="economy-heading">
+        <div><h2 id="shopTitle">Arcade Shop</h2><p>Buy cosmetics with earned coins. Event items rotate; owned items stay in Collection.</p></div>
+        <span class="coin-pill">Coins <strong id="shopCoins">0</strong></span>
+      </div>
+      <section class="shop-group card-perk" aria-labelledby="cardTitle">
+        <span class="rarity-badge" data-rarity="Legendary">Legendary</span>
+        <h3 id="cardTitle">Name Change Card</h3>
+        <p>Change your game name once. Your UID, progress and rank stay the same. Carry one card at a time.</p>
+        <button id="cardBuy" type="button" class="ghost-btn">Buy | 3,000 coins</button>
+        <div id="cardEventPanel" hidden>
+          <h4>New Year bonus</h4>
+          <p>Jan 1–3 UTC only. Claim a free card if you earned all 100 December Game Pass tokens.</p>
+          <button id="cardClaim" type="button" class="ghost-btn">Claim event card</button>
+        </div>
+      </section>
+      <div id="shopItems" class="shop-items"></div>
+      <p id="shopStatus" class="shop-status" role="status"></p>
+    </section>
+  </main>
+
+  <main id="collectionScreen" class="arcade-page arcade-collection" aria-labelledby="collectionPageTitle" hidden>
+    <header class="arcade-hero">
+      <div class="hero-copy">
+        <button data-arcade-back class="arcade-back" type="button">Back</button>
+        <p class="arcade-kicker">02 | YOUR OWNED GEAR</p>
+        <h1 id="collectionPageTitle" tabindex="-1">The Vault</h1>
+        <p>Browse your unlocked gear and equip the pieces you want to play with.</p>
+      </div>
+      <div class="arcade-scene " aria-hidden="true"><img src="arcade-art/collection.svg" alt="" draggable="false"><div class="prism-space"><div class="prism"><i class="prism-front"></i><i class="prism-right"></i><i class="prism-top"></i><i class="prism-left"></i><i class="prism-bottom"></i><i class="prism-back"></i></div></div></div>
+    </header>
+    <section id="collectionPanel" class="shop-panel" aria-labelledby="collectionTitle" hidden>
+      <div class="economy-heading">
+        <div><h2 id="collectionTitle">Your Collection</h2><p>Equip one ball skin, one paddle skin and one avatar.</p></div>
+        <span class="coin-pill" id="collectionCount">3 owned</span>
+      </div>
+      <div id="collectionItems" class="shop-items"></div>
+      <p id="collectionStatus" class="shop-status" role="status"></p>
+    </section>
+  </main>
+
+  <main id="passScreen" class="arcade-page arcade-pass" aria-labelledby="passPageTitle" hidden>
+    <header class="arcade-hero">
+      <div class="hero-copy">
+        <button data-arcade-back class="arcade-back" type="button">Back</button>
+        <p class="arcade-kicker">03 | MONTHLY REWARDS</p>
+        <h1 id="passPageTitle" tabindex="-1">The Reward Track</h1>
+        <p>Finish daily tasks, collect event tokens and climb to Legendary.</p>
+      </div>
+      <div class="arcade-scene " aria-hidden="true"><img src="arcade-art/pass.svg" alt="" draggable="false"><div class="prism-space"><div class="prism"><i class="prism-front"></i><i class="prism-right"></i><i class="prism-top"></i><i class="prism-left"></i><i class="prism-bottom"></i><i class="prism-back"></i></div></div></div>
+    </header>
+    <section id="passPanel" class="shop-panel pass-panel" aria-labelledby="passTitle" hidden>
+      <div class="economy-heading">
+        <div><p class="pass-month" id="passMonth">Monthly Game Pass</p><h2 id="passTitle">Game Pass</h2>
+          <p id="passPeriod"></p></div>
+        <span class="coin-pill" id="passUnlocked">0 / 100 tokens</span>
+      </div>
+      <progress id="passMeter" class="pass-meter" max="100" value="0" aria-label="Monthly pass tokens"></progress>
+      <div class="pass-task-link"><button type="button" id="passToTasks" class="ghost-btn">Open Daily &amp; Weekly Tasks</button></div>
+      <h3 class="pass-subhead">Reward track <span id="passTierCount">0 / 20 reached</span></h3>
+      <div id="passItems" class="pass-track"></div>
+      <p class="pass-footer">Daily and weekly tasks earn tokens. Tokens reset monthly; unlocked cosmetics stay in Collection.</p>
+    </section>
+  </main>
+
+  <main id="tasksScreen" class="arcade-page arcade-tasks" aria-labelledby="tasksPageTitle" hidden>
+    <header class="arcade-hero">
+      <div class="hero-copy">
+        <button data-arcade-back class="arcade-back" type="button">Back</button>
+        <p class="arcade-kicker">04 | PLAY. COMPLETE. EARN.</p>
+        <h1 id="tasksPageTitle" tabindex="-1">Task Board</h1>
+        <p>Complete daily challenges, work toward weekly targets and see what your current run has earned.</p>
+      </div>
+      <div class="arcade-scene" aria-hidden="true"><img src="arcade-art/tasks.svg" alt="" draggable="false"><div class="prism-space"><div class="prism"><i class="prism-front"></i><i class="prism-right"></i><i class="prism-top"></i><i class="prism-left"></i><i class="prism-bottom"></i><i class="prism-back"></i></div></div></div>
+    </header>
+    <section class="task-panel" aria-labelledby="dailyTitle">
+      <div class="economy-heading"><div><h2 id="dailyTitle">Daily Tasks</h2><p>Fresh tasks every day at 00:00 UTC.</p></div>
+        <span id="taskTokenBalance" class="coin-pill">0 / 100 tokens</span></div>
+      <div id="passDaily" class="tasks-list"></div>
+    </section>
+    <section class="task-panel" aria-labelledby="weeklyTitle">
+      <div class="economy-heading"><div><h2 id="weeklyTitle">Weekly Tasks</h2><p>Progress carries across runs. Resets Monday at 00:00 UTC.</p></div></div>
+      <div id="passWeekly" class="tasks-list"></div>
+    </section>
+    <section class="task-panel" aria-labelledby="tasksTitle">
+      <div class="economy-heading">
+        <div><h2 id="tasksTitle">Run Tasks</h2><p>Each task pays once per run. Every level clear earns 10 coins.</p></div>
+      </div>
+      <div id="tasksList" class="tasks-list"></div>
+      <p id="coinNotice" class="shop-status" role="status"></p>
+    </section>
+  </main>
+
+  <main id="gameScreen" class="app" aria-label="Brick Breaker gameplay" hidden>
     <header class="topbar">
-      <div class="brand">
-        <span class="brand-dot" aria-hidden="true"></span>
-        <h1>Brick Breaker</h1>
+      <div class="brand game-brand">
+        <img src="arcade-art/game.svg" alt="" class="arena-image">
+        <div><p class="arcade-kicker">ENDLESS MODE</p><h1>Arcade Arena</h1></div>
       </div>
       <div class="actions">
-        <button id="leaderboardBtn" class="icon-btn" type="button" aria-label="View leaderboard" title="Leaderboard">
+        <button id="homeBtn" class="icon-btn home-nav-btn" type="button" title="Back to the previous screen">Back</button>
+        <button id="leaderboardBtn" class="icon-btn" type="button" hidden aria-label="View leaderboard" title="Leaderboard">
           🏆
-        </button>
-        <button id="soundBtn" class="icon-btn" type="button" aria-label="Toggle sound" title="Mute / Unmute (M)">
-          🔊
         </button>
         <button id="pauseBtn" class="icon-btn" type="button" aria-label="Pause game" title="Pause / Resume (P)"
           disabled>
@@ -32,10 +252,12 @@
       </div>
     </header>
 
+    <div class="event-badge play-event" id="gameEvent" aria-label="Current event"></div>
+
     <section class="hud" aria-label="Game stats">
       <div class="stat">
         <span class="stat-label">Player</span>
-        <span id="playerNameDisplay" class="stat-value player-name">Player</span>
+        <span class="player-line"><span id="gameAvatar" aria-hidden="true"></span><span class="player-identity"><span id="playerNameDisplay" class="stat-value player-name">Player</span><span id="gamePlayerUid" class="player-uid" hidden></span></span></span>
       </div>
       <div class="stat">
         <span class="stat-label">Score</span>
@@ -47,38 +269,18 @@
       </div>
       <div class="stat">
         <span class="stat-label">Level</span>
-        <span id="level" class="stat-value">1 / 10</span>
+        <span id="level" class="stat-value">1</span>
       </div>
       <div class="stat">
         <span class="stat-label">Lives</span>
         <span id="lives" class="stat-value hearts" aria-live="polite">❤️❤️❤️</span>
       </div>
+      <div class="stat coin-stat"><span class="stat-label">Coins</span><span id="gameCoins" class="stat-value">0</span></div>
     </section>
 
-    <section class="stage">
-      <canvas id="gameCanvas" width="800" height="540" aria-label="Brick Breaker game canvas"></canvas>
+    <section id="gameStage" class="stage">
+      <canvas id="gameCanvas" tabindex="0" width="800" height="540" aria-label="Brick Breaker game canvas"></canvas>
 
-      <div id="overlay" class="overlay visible" role="dialog" aria-modal="true" aria-labelledby="overlayTitle">
-        <div class="overlay-card">
-          <p id="overlayBadge" class="badge">ARCADE CLASSIC</p>
-          <h2 id="overlayTitle">Brick Breaker</h2>
-          <p id="overlayText" class="overlay-text">
-            Paddle se ball bounce karke saari bricks todo!<br />
-            Controls: <strong>← →</strong> / <strong>A D</strong> / <strong>Mouse</strong> / <strong>Touch</strong>
-          </p>
-          <div id="nameGroup" class="name-group">
-            <label for="playerNameInput">Player Name</label>
-            <input
-              id="playerNameInput"
-              type="text"
-              maxlength="18"
-              placeholder="Apna naam likho..."
-              autocomplete="nickname"
-            />
-          </div>
-          <button id="overlayBtn" class="primary-btn" type="button">Play Game</button>
-        </div>
-      </div>
     </section>
 
     <footer class="hint">
@@ -86,15 +288,17 @@
       <span><kbd>Space</kbd> Launch ball</span>
       <span><kbd>P</kbd> Pause</span>
       <span><kbd>R</kbd> Restart</span>
+      <button id="arenaToTasks" class="ghost-btn" type="button">View Tasks</button>
     </footer>
 
-    <section id="leaderboardSection" class="leaderboard-card" aria-label="Leaderboard">
+
+    <p id="arenaNotice" class="shop-status" role="status"></p>
+    <section id="leaderboardSection" class="leaderboard-card" aria-label="Global leaderboard" hidden>
       <div class="leaderboard-header">
         <div>
           <h3>🏆 Top Leaderboard</h3>
-          <p class="leaderboard-sub">Is device ke highest scores (Top 10)</p>
+          <p class="leaderboard-sub" id="arenaBoardSource">Scores saved on this browser.</p>
         </div>
-        <button id="clearBoardBtn" class="ghost-btn" type="button">Clear</button>
       </div>
       <div class="table-wrap">
         <table class="leaderboard-table">
@@ -116,7 +320,91 @@
     </section>
   </main>
 
-  <script src="script.js"></script>
+  <dialog id="exhibitDialog" class="exhibit-dialog" aria-labelledby="exhibitName" aria-describedby="exhibitTagline">
+    <div class="exhibit-frame">
+      <header class="exhibit-header">
+        <div><p class="arcade-kicker">BRICK BREAKER / COSMETICS LAB</p><h2>360&deg; Showcase</h2></div>
+        <button id="exhibitClose" class="arcade-back" type="button">Back</button>
+      </header>
+      <div class="exhibit-body">
+        <div class="exhibit-stage">
+          <canvas id="exhibitCanvas" width="760" height="465" tabindex="0" aria-label="3D skin preview. Drag or use the arrow keys to rotate."></canvas>
+          <div class="exhibit-origin" id="exhibitOrigin" hidden aria-live="polite"><strong id="exhibitChapter"></strong><span id="exhibitChapterText"></span></div>
+          <div class="exhibit-controls">
+            <label class="exhibit-slider">Angle <input id="exhibitAngle" type="range" min="0" max="360" step="1" value="35"><output id="exhibitDegrees" for="exhibitAngle">35&deg;</output></label>
+            <button type="button" id="exhibitSpin" class="ghost-btn" aria-pressed="true">Pause rotation</button>
+            <button type="button" id="exhibitSettings" class="ghost-btn" aria-haspopup="dialog">Settings</button>
+            <button type="button" id="exhibitOriginBtn" class="ghost-btn">Skip intro</button>
+          </div>
+        </div>
+        <aside class="exhibit-info" aria-label="Skin information">
+          <span id="exhibitStatus" class="exhibit-chip"></span>
+          <span id="exhibitTier" class="rarity-badge"></span>
+          <h2 id="exhibitName"></h2>
+          <p id="exhibitTagline" class="exhibit-tagline"></p>
+          <dl>
+            <dt>In-game effect</dt><dd id="exhibitEffect"></dd>
+            <dt>How to unlock</dt><dd id="exhibitUnlock"></dd>
+            <dt>Showcase music</dt><dd id="exhibitTrack"></dd>
+          </dl>
+          <p id="exhibitAudioNote" class="exhibit-audio-note" role="status"></p>
+          <p class="exhibit-note">Visual only. Previewing does not buy or equip the item.</p>
+          <p id="thunderAttribution" class="exhibit-note thunder-credit" hidden>
+            Thunder excerpt by <a href="https://commons.wikimedia.org/wiki/File:Thunder_Claps.ogg" target="_blank" rel="noopener">Jonathan Hunt</a>,
+            <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>.
+          </p>
+        </aside>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="audioSettings" class="audio-settings" aria-labelledby="settingsTitle" aria-describedby="settingsHint">
+    <div class="settings-header">
+      <div><p class="arcade-kicker">BRICK BREAKER</p><h2 id="settingsTitle">Settings</h2></div>
+      <button id="closeSettings" type="button" class="arcade-back">Back</button>
+    </div>
+    <p id="settingsHint">Audio preferences apply to every page and are saved on this device.</p>
+    <button id="soundBtn" class="ghost-btn" type="button" aria-label="Game audio" aria-pressed="true" title="Toggle audio (M)">Sound on</button>
+    <label class="sound-level" for="musicVolume">Music <output id="musicValue" for="musicVolume">100%</output></label>
+    <input type="range" id="musicVolume" min="0" max="100" value="100">
+    <label class="sound-level" for="effectsVolume">Sound effects <output id="effectsValue" for="effectsVolume">100%</output></label>
+    <input type="range" id="effectsVolume" min="0" max="100" value="100">
+    <section class="settings-account" aria-labelledby="settingsAccountTitle">
+      <h3 id="settingsAccountTitle">Account</h3>
+      <p id="settingsAccountName">Not signed in</p>
+      <p id="renameInventory" hidden></p>
+      <form id="renameForm" hidden>
+        <label for="renameInput">New game name</label>
+        <input id="renameInput" maxlength="18" autocomplete="off" required>
+        <button id="renameSubmit" type="submit" class="ghost-btn">Use 1 card and change name</button>
+      </form>
+      <button id="settingsLogout" type="button" class="ghost-btn" hidden>Sign out</button>
+      <button id="settingsCloudRecovery" type="button" class="ghost-btn" hidden>Save options</button>
+      <p id="settingsAccountStatus" role="status"></p>
+    </section>
+  </dialog>
+
+  <dialog id="cloudAccount" class="audio-settings" aria-labelledby="cloudTitle">
+    <div class="settings-header">
+      <div><p class="arcade-kicker">OPTIONAL ONLINE SAVE</p><h2 id="cloudTitle">Sign in with Gmail</h2></div>
+      <button id="closeCloud" type="button" class="arcade-back">Back</button>
+    </div>
+    <p id="cloudStatus" class="cloud-status" role="status">You can still play without signing in.</p>
+    <div class="cloud-controls">
+      <button id="googleLogin" type="button" class="primary-btn" hidden>Continue with Google</button>
+      <form id="cloudCreate" hidden>
+        <label for="cloudName">Choose your player name once</label>
+        <input id="cloudName" name="display-name" required maxlength="18" autocomplete="off">
+        <button type="submit" class="primary-btn">Create Google profile</button>
+      </form>
+      <button id="cloudSync" type="button" class="ghost-btn" hidden>Sync now</button>
+      <button id="cloudReload" type="button" class="ghost-btn" hidden>Load cloud save</button>
+      <button id="cloudLogout" type="button" class="ghost-btn" hidden>Sign out</button>
+    </div>
+  </dialog>
+
+  <script src="firebase-config.js"></script>
+  <script src="script.js?v=34"></script>
 </body>
 
 </html>

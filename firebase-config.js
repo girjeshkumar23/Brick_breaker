@@ -1,0 +1,2 @@
+// Replace null with the Firebase Web App configuration object (never a service account or secret).
+window.BRICK_FIREBASE_CONFIG = Object.freeze({"apiKey":"AIzaSyDEY5kvh7IS4mO6T2mZUHG1TJRSkBFMl2s","authDomain":"brick-breaker-50d88.firebaseapp.com","projectId":"brick-breaker-50d88","storageBucket":"brick-breaker-50d88.firebasestorage.app","messagingSenderId":"412695404620","appId":"1:412695404620:web:17dd9c2abb68c138b854e9"});
